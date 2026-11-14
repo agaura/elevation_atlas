@@ -40,10 +40,9 @@ try{
  const nextPinned=await page.locator('#pinned-position').textContent();assert.notEqual(nextPinned,pinned);
  await page.locator('#pinned-copy').click();await page.waitForFunction(async text=>(await navigator.clipboard.readText())===text,nextPinned);
  await page.locator('#legend-min').dblclick();assert.ok((await page.evaluate(()=>getSelection().toString())).length>0);
- await page.locator('#graticule').check();await page.waitForFunction(()=>document.querySelectorAll('#map-label-text>span').length>0);
- await page.locator('#map-label-text>span').first().dblclick();assert.ok((await page.evaluate(()=>getSelection().toString())).length>0);
+ await page.locator('#graticule').check();assert.equal(await page.locator('#map-label-text').count(),0);
  const css=await page.locator('#position').evaluate(e=>({select:getComputedStyle(e).userSelect,callout:getComputedStyle(e.closest('.canvas-probe')).getPropertyValue('-webkit-touch-callout')}));assert.equal(css.select,'text');
  await page.evaluate(()=>getSelection().removeAllRanges());await page.mouse.move(map.x+map.width*.6,map.y+map.height*.5);
  const before=page.url();await page.mouse.down();await page.mouse.move(map.x+map.width*.6+60,map.y+map.height*.5+20,{steps:8});await page.mouse.up();await page.waitForTimeout(300);assert.notEqual(page.url(),before);
- assert.deepEqual(errors,[]);console.log('PASS selectable/copyable readouts, stable selection during animation, selectable legend and GPU labels, and map dragging');
+ assert.deepEqual(errors,[]);console.log('PASS selectable/copyable readouts, stable selection during animation, selectable legend, noninteractive map labels, and map dragging');
 }finally{await browser?.close();server.kill();}

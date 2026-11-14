@@ -25,7 +25,7 @@ try{
  assert.equal(await page.locator('#legend').isVisible(),false);
  assert.equal(await page.locator('#canvas-overlays').isVisible(),true);
  assert.equal(await page.locator('aside').isVisible(),true);
- assert.equal(await page.locator('#map-label-text').evaluate(el=>getComputedStyle(el).visibility),'visible');
+ assert.equal(await page.locator('#map-label-text').count(),0);
  await page.locator('#canvas-overlays').click();assert.equal(await page.locator('#legend').isVisible(),true);
  const shortcuts=await page.evaluate(()=>{
   const results=[];

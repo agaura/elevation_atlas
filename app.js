@@ -1,6 +1,6 @@
 import {setupDisplayCompatibility} from './display-compatibility.js';
 import {Imagery,IMAGERY_SOURCES} from './imagery.js';
-import {setCanvasText,MapLabelText} from './canvas-text.js';
+import {setCanvasText} from './canvas-text.js';
 import {contourInterval,contourLegendLevels} from './contours.js';
 import {Graticule} from './graticule.js';
 import {RegionTransition} from './region-transition.js';
@@ -105,7 +105,6 @@ function advanceHighlightState(time){
 
 let highlightElevationLocked=true,highlightPosition=.5,pinnedElevation=null,previewElevation=null,hoverPosition=.5,highlightFraction=1/8,lockedHighlightWidth=null,hovering=false,highlightPreviewOnly=false,exposureDirty=true,exposureConfig=0,lastViewMotion=-Infinity,viewDirty=false;
 const fallback={land:{tiles:['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'],tileSize:512,maxzoom:18},sea:{tiles:['https://tiles.openwaters.io/seascape/{z}/{x}/{y}.webp'],tileSize:512,maxzoom:18,schema:1}};
-const mapLabelText=new MapLabelText($('map-label-text'));
 const graticule=new Graticule();
 const mapOverlay=new MapOverlay(requestRender,message=>{setCanvasText($('map-status'),message);});
 const regionMask=new RegionMask(requestRender,message=>{setCanvasText($('region-status'),message);});
@@ -296,7 +295,6 @@ function render(time=performance.now()){
  highlightLabel();
  let mapMask=$('map-mode').checked?mapOverlay.draw({view,width,height,dpr,camera:globeCamera}):null;
  if($('graticule').checked)mapMask=graticule.draw(mapMask,{view,width,height,dpr,camera:globeCamera});
- mapLabelText.update(mapMask);
  const satelliteScene=imageryMode?imagery?.update(body,{view,width,height,dpr,camera:globeCamera}):null;
  const centerLatitude=Math.atan(Math.sinh(Math.PI*(1-2*view.y)));
  const metersPerPixel=globeCamera?BODIES[body].radius/globeCamera.radius*dpr:2*Math.PI*BODIES[body].radius*Math.cos(centerLatitude)/(256*2**view.zoom);
@@ -687,7 +685,7 @@ window.addEventListener('blur',stopMomentum);document.addEventListener('visibili
 let cursor={x:0,y:0,inside:false},navigationFrame=0,navigationTime=0,navX=0,navY=0,navZoom=0;
 const heldKeys=new Map(),tapUntil=new Map();
 let pinnedProbe=null,probeFrame=0,lastCursorPoint=null,readoutHovered=false;
-const canvasTextSelector='.canvas-probe,.canvas-status>div,.distance-scale,#legend-min,#legend-max,#legend-hover-value,.contour-level,#map-label-text>span';
+const canvasTextSelector='.canvas-probe,.canvas-status>div,.distance-scale,#legend-min,#legend-max,#legend-hover-value,.contour-level';
 function requestProbeUpdate(){if(!probeFrame)probeFrame=requestAnimationFrame(()=>{probeFrame=0;updateProbe();});}
 function cursorPoint(){
  if(!cursor.inside)return null;
