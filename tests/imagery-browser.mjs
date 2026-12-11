@@ -29,7 +29,7 @@ try{
  await page.locator('#canvas-overlays').click();assert.equal(await page.locator('#legend').isVisible(),true);
  const shortcuts=await page.evaluate(()=>{
   const results=[];
-  for(const modifier of ['ctrlKey','metaKey'])for(const [key,value] of Object.entries({g:'0',a:'5',t:'1',o:'2',h:'4',p:'3',s:'10',r:'11'})){
+  for(const modifier of ['ctrlKey','metaKey'])for(const [key,value] of Object.entries({g:'0',a:'5',t:'1',o:'2',h:'4',p:'3',s:'10',v:'14',r:'11'})){
    const event=new KeyboardEvent('keydown',{key,[modifier]:true,bubbles:true,cancelable:true});window.dispatchEvent(event);
    results.push({value,actual:document.querySelector('#palette').value,prevented:event.defaultPrevented});
   }

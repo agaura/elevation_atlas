@@ -15,7 +15,7 @@ Visit http://localhost:8080. No build step or API keys are required. WebGPU requ
 ## Explore
 
 - **Navigate:** drag to pan/rotate, scroll or pinch to zoom, or double-click/tap to zoom in. Search accepts coordinates, Earth addresses/places, and named Mars/Moon features. Right-click on desktop or long-press on mobile to pin coordinates and elevation.
-- **Terrain:** choose Grayscale, Amber, Thermal (default), Arctic Ocean, Hawaii, Phantom, Styx, or Rainbow; reverse the palette with the arrow button. Auto Color Range follows visible elevations. Turn it off to edit limits; locks hold values while allowing manual edits. Auto Slider Range adjusts the sliders’ bounds. Underwater is Earth-only.
+- **Terrain:** choose Grayscale, Amber, Thermal (default), Arctic Ocean, Hawaii, Phantom, Styx, Vulcan, or Rainbow; reverse the palette with the arrow button. Auto Color Range follows visible elevations. Turn it off to edit limits; locks hold values while allowing manual edits. Auto Slider Range adjusts the sliders’ bounds. Underwater is Earth-only.
 - **Highlight:** hover over the vertical color strip to preview, or click/drag to select. Pulse sweeps the range every five seconds; turn it off to edit Elevation. Elevation and Half-Width locks hold meters instead of a position or fraction of the color range. Hold Shift over terrain to preview its elevation; Shift-click keeps the selection.
 - **Map View:** toggle labels, contours, the coordinate grid, and Sphere. Earth labels include roads, borders, and geographic features; Mars/Moon labels use official planetary names. Contours brighten terrain within the selected color range, with matching levels beside the color strip. The scale bar appears in Sphere view.
 - **Imagery:** the satellite/mountain button switches between photographic imagery and elevation colors. Imagery dates vary; these are not live feeds. Missing imagery stays dark. The Terrain section hides in imagery mode, while map overlays remain available.
@@ -32,7 +32,7 @@ Shortcuts pause while typing in text or number inputs.
 | Keys | Action |
 | --- | --- |
 | WASD / arrows; + / − | Pan; zoom |
-| Cmd/Ctrl + G / A / T / O / H / P / S / R | Grayscale / Amber / Thermal / Arctic Ocean / Hawaii / Phantom / Styx / Rainbow |
+| Cmd/Ctrl + G / A / T / O / H / P / S / V / R | Grayscale / Amber / Thermal / Arctic Ocean / Hawaii / Phantom / Styx / Vulcan / Rainbow |
 | E / H / U | Edge Highlighting / Highlight / Underwater |
 | M / C / G | Map Labels / Contours / Coordinate Grid |
 | O / T / F / X | Sphere / Satellite–Terrain / Fullscreen / Canvas overlays |

@@ -867,7 +867,7 @@ window.addEventListener('keydown',event=>{
  if(event.defaultPrevented||event.isComposing||event.altKey||textFieldHasKeyboardFocus(event))return;
  if(event.ctrlKey||event.metaKey){
   if(event.shiftKey)return;
-  const paletteId={g:0,a:5,t:1,o:2,h:4,p:3,s:10,r:11}[event.key.toLowerCase()];
+  const paletteId={g:0,a:5,t:1,o:2,h:4,p:3,s:10,v:14,r:11}[event.key.toLowerCase()];
   if(paletteId!==undefined){
    event.preventDefault();if(event.repeat)return;
    $('palette').value=String(paletteId);

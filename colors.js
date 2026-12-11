@@ -377,6 +377,47 @@ fn colorMapStyx(t0: f32, selected: f32, emphasisWeight: f32, hdrScale: f32, emph
   return emphasizeColor(lab, emphasisWeight, hdrScale, emphasisEnabled);
 }
 
+fn colorMapFamilyShape(t0: f32, selected: f32, emphasisWeight: f32, hdrScale: f32, emphasisEnabled: bool, settings:vec4f, chromaSettings:vec4f, quarters:vec2f, fiveStops:bool) -> vec3<f32> {
+  let t = - t0;
+  let coverage = settings.y;
+  let luminanceCoverage = 0.5;
+  let luminanceCycle = mix((cosineWave(luminanceCoverage * t + 1.5) + 1.0) * 0.5, (triangleWave(luminanceCoverage * t + 1.5) + 1.0) * 0.5, 1.);
+  let lightness = mix(0.2, 1.175 + 0.10 * t, luminanceCycle);
+  let chromaStart = settings.z;
+  let chromaMid = settings.w;
+  let chromaEnd = chromaSettings.x;
+  let chromaMidT = 0.5;
+  let oneMinusChromaMidT = 1.0 - chromaMidT;
+  let chromaControl = (
+    chromaMid -
+    oneMinusChromaMidT * oneMinusChromaMidT * chromaStart -
+    chromaMidT * chromaMidT * chromaEnd
+  ) / (2.0 * oneMinusChromaMidT * chromaMidT);
+  var chroma = mix(
+    mix(chromaStart, chromaControl, luminanceCycle),
+    mix(chromaControl, chromaEnd, luminanceCycle),
+    luminanceCycle
+  );
+  if(fiveStops){
+    let stops=array<f32,5>(chromaStart,quarters.x,chromaMid,quarters.y,chromaEnd);
+    let x=clamp(luminanceCycle,0.,1.)*4.;
+    let i=min(u32(x),3u);let f=x-f32(i);
+    let a=stops[i];let b=stops[i+1u];
+    var ma=b-a;var mb=b-a;
+    if(i>0u){ma=(b-stops[i-1u])*.5;}
+    if(i<3u){mb=(stops[i+2u]-a)*.5;}
+    chroma=(2.*f*f*f-3.*f*f+1.)*a+(f*f*f-2.*f*f+f)*ma+(-2.*f*f*f+3.*f*f)*b+(f*f*f-f*f)*mb;
+  }
+  let angleOffset = settings.x;
+  let angle = t * 6.2831853 * coverage + angleOffset;
+  var lab = vec3<f32>(lightness, chroma * cos(angle), chroma * sin(angle));
+  return emphasizeColor(lab, emphasisWeight, hdrScale, emphasisEnabled);
+}
+
+fn colorMapVulcan(t:f32,selected:f32,weight:f32,hdr:f32,enabled:bool)->vec3f {
+  return colorMapFamilyShape(t,selected,weight,hdr,enabled,vec4f(265.*3.141592653589793/180.,-.757,-.006,.174),vec4f(-.284,0.,0.,0.),vec2f(.053,-.2164),true);
+}
+
 // Fixed Rainbow: starting hue 0 degrees, coverage one full turn.
 fn colorMapRainbow(t0: f32, selected: f32, emphasisWeight: f32, hdrScale: f32, emphasisEnabled: bool) -> vec3<f32> {
   let t = -t0;
@@ -432,6 +473,11 @@ export const COLOR_MAPS = [
     "id": 10,
     "label": "Styx",
     "shader": "colorMapStyx"
+  },
+  {
+    "id": 14,
+    "label": "Vulcan",
+    "shader": "colorMapVulcan"
   },
   {
     "id": 11,
